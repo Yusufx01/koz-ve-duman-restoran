@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Köz & Duman — %100 günlük taze dana döş eti, 260°C döküm ızgarada mühürlenen smash burgerler, ev yapımı soslar ve sıcak sokak lezzetleri. Dijital menüyü inceleyin ve masa ayırtın.">
+    <meta name="theme-color" content="#0B0908">
+    <meta property="og:title" content="Köz & Duman | Craft Smash Burger & Ateş Mutfağı">
+    <meta property="og:description" content="Gerçek ateş, ustalıkla mühürlenen lezzet. Dijital menüyü keşfedin, sipariş listenizi oluşturun veya masa ayırtın.">
+    <meta property="og:type" content="website">
+    <title>Köz & Duman | Craft Smash Burger & Ateş Mutfağı</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0908'/%3E%3Cpath d='M34 12c2 10-8 14-8 23 0 6 4 11 10 11 7 0 12-6 12-14 0-9-6-15-14-20zm-4 28c-2 0-4-2-4-4 0-4 4-6 5-10 3 3 5 6 5 9 0 3-3 5-6 5z' fill='%23E85D2A'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Erişilebilirlik: İçeriğe Atla -->
+    <a href="#main-content" class="skip-link">Ana içeriğe atla</a>
+
+    <!-- Hızlı Açılış Perdesi (Preloader) -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="preloader-content">
+            <div class="preloader-mark">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.7 2.2c.6 4.2-3.4 6.2-3.4 10.3 0 2.7 2 4.8 4.7 4.8 3.2 0 5.5-2.7 5.5-6.3 0-4-2.6-6.9-6.8-8.8zM9.2 18.8c-2.8-.6-4.7-3-4.7-6.1 0-2.6 1.2-5 3.1-6.9-.3 2.4.6 4.2 1.8 5.5-1.1 1.5-1.6 3.1-1.2 4.8.2 1 .5 1.9 1 2.7z"/>
+                </svg>
+            </div>
+            <div class="preloader-logo">KÖZ <span>&</span> DUMAN</div>
+            <div class="preloader-line"><div class="preloader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Üst Kaydırma İlerleme Çubuğu -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Atmosferik Doku & Sıcak Kor Işıklar -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="ambient-glow glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+    <!-- Üst Navigasyon (Glassmorphism Header) -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#hero" class="logo" aria-label="Köz & Duman Ana Sayfa">
+                <span class="logo-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.7 2.2c.6 4.2-3.4 6.2-3.4 10.3 0 2.7 2 4.8 4.7 4.8 3.2 0 5.5-2.7 5.5-6.3 0-4-2.6-6.9-6.8-8.8zM9.2 18.8c-2.8-.6-4.7-3-4.7-6.1 0-2.6 1.2-5 3.1-6.9-.3 2.4.6 4.2 1.8 5.5-1.1 1.5-1.6 3.1-1.2 4.8.2 1 .5 1.9 1 2.7z"/>
+                    </svg>
+                </span>
+                <span class="logo-text">KÖZ <em>&</em> DUMAN</span>
+            </a>
+
+            <nav class="nav" aria-label="Ana Menü">
+                <a href="#imza" class="nav-link">Öne Çıkanlar</a>
+                <a href="#menu" class="nav-link">Menü</a>
+                <a href="#kombolar" class="nav-link">Kombolar</a>
+                <a href="#hakkimizda" class="nav-link">Mutfak</a>
+                <a href="#galeri" class="nav-link">Galeri</a>
+                <a href="#rezervasyon" class="nav-link">Rezervasyon</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#rezervasyon" class="status-pill" id="statusBadge" aria-label="Çalışma durumu ve iletişim">
+                    <span class="pulse-dot" id="statusDot" aria-hidden="true"></span>
+                    <span id="statusText">Açık</span>
+                </a>
+
+                <button type="button" class="cart-trigger" id="cartTrigger" aria-label="Sipariş sepetini aç" aria-controls="cartDrawer" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-label">Sepet</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+
+                <a href="#rezervasyon" class="btn-header-cta">Masa Ayırt</a>
+
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-controls="mobileDrawer" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobil Navigasyon Çekmecesi -->
+    <div class="drawer-backdrop" id="mobileDrawerBackdrop" aria-hidden="true"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobil Menü" aria-hidden="true">
+        <div class="mobile-drawer-head">
+            <span class="logo-text">KÖZ <em>&</em> DUMAN</span>
+            <button type="button" class="icon-close-btn" id="mobileDrawerClose" aria-label="Menüyü kapat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <nav class="mobile-nav" aria-label="Mobil Navigasyon">
+            <a href="#imza" class="mobile-nav-link">Şefin İmzaları</a>
+            <a href="#menu" class="mobile-nav-link">Dijital Menü</a>
+            <a href="#kombolar" class="mobile-nav-link">Kombo Menüler</a>
+            <a href="#hakkimizda" class="mobile-nav-link">Mutfak Felsefesi</a>
+            <a href="#galeri" class="mobile-nav-link">Atmosfer & Galeri</a>
+            <a href="#yorumlar" class="mobile-nav-link">Misafir Yorumları</a>
+            <a href="#rezervasyon" class="mobile-nav-link">Rezervasyon & Konum</a>
+        </nav>
+        <div class="mobile-drawer-foot">
+            <div class="mobile-hours">
+                <span>Çalışma Saatleri</span>
+                <strong>Hafta İçi 11:00 – 00:00 • Hafta Sonu 11:00 – 02:00</strong>
+            </div>
+            <div class="mobile-drawer-btns">
+                <a href="#rezervasyon" class="btn-primary mobile-nav-link">Masa Ayırt</a>
+                <a href="tel:+905551234567" class="btn-outline">0555 123 45 67</a>
+            </div>
+        </div>
+    </aside>
+
+    <main id="main-content">
+        <!-- 1. HERO BÖLÜMÜ (SİNEMATİK SLIDER) -->
+        <section class="hero" id="hero">
+            <div class="hero-slides" id="heroBg" aria-hidden="true">
+                <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1920&q=85')"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=1920&q=85')"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=1920&q=85')"></div>
+            </div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="ember-field" id="emberField" aria-hidden="true"></div>
+
+            <div class="container hero-layout">
+                <div class="hero-content">
+                    <div class="hero-eyebrow reveal-up">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12.7 2.2c.6 4.2-3.4 6.2-3.4 10.3 0 2.7 2 4.8 4.7 4.8 3.2 0 5.5-2.7 5.5-6.3 0-4-2.6-6.9-6.8-8.8z"/>
+                        </svg>
+                        <span>Günlük Taze Dana Döş • 260°C Döküm Izgara</span>
+                    </div>
+
+                    <h1 class="reveal-up delay-1">
+                        GERÇEK ATEŞ,<br>
+                        <span class="text-gradient">MÜHÜRLENEN LEZZET.</span>
+                    </h1>
+
+                    <p class="hero-lead reveal-up delay-2">
+                        Dondurulmuş et ve hazır sos yok. Her sabah taze çekilen dana döş, tereyağlı günlük brioche ekmeği ve ev yapımı tütsülenmiş soslarla şehrin en iddialı smash burger deneyimi.
+                    </p>
+
+                    <div class="hero-actions reveal-up delay-3">
+                        <a href="#menu" class="btn-primary magnetic">
+                            <span>Menüyü Keşfet</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#rezervasyon" class="btn-glass magnetic">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span>Masa Rezervasyonu</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-trust reveal-up delay-4">
+                        <div class="trust-item">
+                            <strong class="tabular">4.9 / 5</strong>
+                            <span>1.200+ Misafir Değerlendirmesi</span>
+                        </div>
+                        <div class="trust-divider" aria-hidden="true"></div>
+                        <div class="trust-item">
+                            <strong class="tabular">12–15 Dk</strong>
+                            <span>Sıcak Döküm Servis</span>
+                        </div>
+                        <div class="trust-divider" aria-hidden="true"></div>
+                        <div class="trust-item">
+                            <strong class="tabular">%100</strong>
+                            <span>Katkısız Dana Döş</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Taraf Etkileşimli Spotlight Slider Kartı -->
+                <div class="hero-feature-card reveal-up delay-3" id="heroSliderCard" aria-roledescription="carousel" aria-label="Şefin öne çıkan lezzetleri">
+                    <div class="hero-card-top">
+                        <span class="feature-card-tag" id="heroSlideTag">Şefin Bugünkü Önerisi</span>
+                        <div class="hero-slider-controls">
+                            <span class="hero-slide-counter tabular" id="heroSlideCounter">01 / 03</span>
+                            <button type="button" class="slider-mini-btn" id="heroPrev" aria-label="Önceki slayt">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button type="button" class="slider-mini-btn" id="heroNext" aria-label="Sonraki slayt">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hero-slide-stage">
+                        <div class="hero-slide-body" id="heroSlideBody">
+                            <h3 id="heroSlideTitle">Double Smash Burger</h3>
+                            <p id="heroSlideDesc">Çift kat çıtır kenarlı dana smash, eritilmiş olgun cheddar, karamelize soğan ve tütsülenmiş köz sos.</p>
+                            <div class="feature-card-foot">
+                                <span class="feature-price tabular" id="heroSlidePrice">310 ₺</span>
+                                <div class="hero-card-btns">
+                                    <button type="button" class="btn-mini-inspect" id="heroSlideInspect" data-inspect-id="2">İncele</button>
+                                    <button type="button" class="btn-mini-add" id="heroSlideAdd" data-quick-add="2">
+                                        <span>Sepete Ekle</span>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-progress-bars" id="heroDots" role="tablist" aria-label="Hero slayt seçici">
+                        <button type="button" class="hero-bar active" data-hero-dot="0" role="tab" aria-selected="true" aria-label="Slayt 1: Double Smash Burger"><span class="hero-bar-fill"></span></button>
+                        <button type="button" class="hero-bar" data-hero-dot="1" role="tab" aria-selected="false" aria-label="Slayt 2: Truffle Mushroom Burger"><span class="hero-bar-fill"></span></button>
+                        <button type="button" class="hero-bar" data-hero-dot="2" role="tab" aria-selected="false" aria-label="Slayt 3: BBQ Bacon Burger"><span class="hero-bar-fill"></span></button>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#imza" class="scroll-indicator" aria-label="Aşağı kaydır">
+                <span class="mouse"><span class="wheel"></span></span>
+            </a>
+        </section>
+
+        <!-- SONSUZ KAYAN ŞERİT (MARQUEE) -->
+        <div class="marquee-wrapper" aria-hidden="true">
+            <div class="marquee-track">
+                <span>SMASH BURGER</span><i class="diamond"></i>
+                <span>260°C DÖKÜM IZGARA</span><i class="diamond"></i>
+                <span>GÜNLÜK BRIOCHE</span><i class="diamond"></i>
+                <span>CHEDDAR & BACON PATATES</span><i class="diamond"></i>
+                <span>EV YAPIMI KÖZ SOS</span><i class="diamond"></i>
+                <span>ÇITIR BUTTERMILK TAVUK</span><i class="diamond"></i>
+                <span>SMASH BURGER</span><i class="diamond"></i>
+                <span>260°C DÖKÜM IZGARA</span><i class="diamond"></i>
+                <span>GÜNLÜK BRIOCHE</span><i class="diamond"></i>
+                <span>CHEDDAR & BACON PATATES</span><i class="diamond"></i>
+                <span>EV YAPIMI KÖZ SOS</span><i class="diamond"></i>
+                <span>ÇITIR BUTTERMILK TAVUK</span><i class="diamond"></i>
+            </div>
+        </div>
+
+        <!-- 2. ŞEFİN İMZALARI (KAYDIRMALI VİTRİN SLIDER) -->
+        <section id="imza" class="signature-section">
+            <div class="container">
+                <div class="section-head-split reveal-on-scroll">
+                    <div>
+                        <span class="sub-label">ŞEFİN SEÇİMİ</span>
+                        <h2>İmza <span class="serif-accent">Lezzetlerimiz</span></h2>
+                    </div>
+                    <div class="head-right-controls">
+                        <p>Sürükleyerek veya oklarla mutfağımızın öne çıkan 5 favori reçetesini keşfedin.</p>
+                        <div class="carousel-nav-group">
+                            <button type="button" class="carousel-btn" id="sigPrev" aria-label="Önceki imza lezzetler">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button type="button" class="carousel-btn" id="sigNext" aria-label="Sonraki imza lezzetler">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-viewport" id="signatureViewport" aria-roledescription="carousel" aria-label="İmza lezzetler kaydırıcısı">
+                    <div class="carousel-track signature-track" id="signatureGrid">
+                        <!-- JS ile doldurulur -->
+                    </div>
+                </div>
+
+                <div class="carousel-progress-bar" aria-hidden="true">
+                    <div class="carousel-progress-fill" id="sigProgressFill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DİJİTAL MENÜ BÖLÜMÜ -->
+        <section id="menu" class="menu-section">
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="sub-label">LEZZET KATALOĞU</span>
+                    <h2>Dijital <span class="text-gradient">Menü</span></h2>
+                    <p>İçerik, alerjen ve ekstra sos seçenekleri için ürün kartına dokunun veya tek tıkla sipariş listenize ekleyin.</p>
+                </div>
+
+                <!-- Gelişmiş Arama, Filtre ve Sıralama Çubuğu -->
+                <div class="controls-panel reveal-on-scroll">
+                    <div class="controls-top">
+                        <div class="search-wrapper">
+                            <label for="searchInput" class="sr-only">Menüde ara</label>
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="search" id="searchInput" placeholder="Burger, trüf, acılı, çıtır tavuk, tatlı ara..." autocomplete="off">
+                            <button type="button" id="clearSearch" class="clear-btn" aria-label="Aramayı temizle">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </button>
+                        </div>
+
+                        <div class="sort-wrapper">
+                            <label for="sortSelect" class="sr-only">Sıralama</label>
+                            <select id="sortSelect" class="sort-select">
+                                <option value="featured">Sırala: Önerilen</option>
+                                <option value="price-asc">Fiyat: Artan</option>
+                                <option value="price-desc">Fiyat: Azalan</option>
+                                <option value="cal-asc">Kalori: En Hafif</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Kategori Sekmeleri (Kayan Aktif Gösterge ile) -->
+                    <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Menü kategorileri">
+                        <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+                        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="all">Tümü</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="burgerler">Burgerler</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="tavuk-wrap">Tavuk & Wrap</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="atistirmaliklar">Atıştırmalıklar</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="icecek-tatli">İçecek & Tatlı</button>
+                    </div>
+
+                    <!-- Etiket Filtreleri ve Sonuç Sayacı -->
+                    <div class="filter-subbar">
+                        <div class="tag-filters" id="tagFilters" aria-label="Özellik filtreleri">
+                            <button type="button" class="chip-btn active" data-tag="all">Tüm Özellikler</button>
+                            <button type="button" class="chip-btn" data-tag="popular">En Çok Tercih Edilen</button>
+                            <button type="button" class="chip-btn" data-tag="chef">Şefin Seçimi</button>
+                            <button type="button" class="chip-btn" data-tag="spicy">Acılı</button>
+                            <button type="button" class="chip-btn" data-tag="veg">Vejetaryen</button>
+                        </div>
+                        <span class="result-count" id="resultCount" aria-live="polite">20 ürün listeleniyor</span>
+                    </div>
+                </div>
+
+                <!-- 3D Tilt & Spotlight Ürün Izgarası -->
+                <div class="menu-grid" id="menuGrid"></div>
+
+                <!-- Sonuç Bulunamadı Durumu -->
+                <div id="noResults" class="no-results hidden">
+                    <div class="no-results-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            <line x1="8" y1="11" x2="14" y2="11"></line>
+                        </svg>
+                    </div>
+                    <h3>Aradığınız kriterde lezzet bulunamadı</h3>
+                    <p>Farklı bir arama kelimesi deneyebilir veya aktif filtreleri sıfırlayabilirsiniz.</p>
+                    <button type="button" class="btn-outline" id="resetFiltersBtn">Filtreleri Sıfırla</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KOMBO MENÜLER & PAYLAŞIM FIRSATLARI -->
+        <section id="kombolar" class="combos-section">
+            <div class="container">
+                <div class="section-head-split reveal-on-scroll">
+                    <div>
+                        <span class="sub-label">AVANTAJLI EŞLEŞMELER</span>
+                        <h2>Kombo & <span class="serif-accent">Paylaşım</span> Menüleri</h2>
+                    </div>
+                    <p>Tekli siparişlere göre %15'e varan avantajla sıcak patates, ev yapımı içecek ve imza soslar bir arada.</p>
+                </div>
+
+                <div class="combos-grid" id="combosGrid">
+                    <!-- JS ile doldurulur -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MUTFAK FELSEFESİ & SÜREÇ -->
+        <section id="hakkimizda" class="about-section">
+            <div class="container about-grid">
+                <div class="about-text reveal-on-scroll reveal-left">
+                    <span class="sub-label">MUTFAK FELSEFESİ</span>
+                    <h2>Ateşin & <span class="text-gradient">Ustalığın</span> Buluşması</h2>
+                    <p>
+                        İyi bir smash burgerin sırrı karmaşık tariflerde değil, kusursuz malzemede ve doğru ısıdadır. Her sabah yerel kasabımızdan gelen yağ dengeli dana döş etini taze çekiyor, sipariş anında 260°C döküm ızgaraya mühürlüyoruz.
+                    </p>
+
+                    <div class="craft-steps">
+                        <div class="craft-step">
+                            <span class="step-num tabular">01</span>
+                            <div>
+                                <h3>Günlük Taze Dana Döş</h3>
+                                <p>Dondurucu görmemiş, %20 ideal yağ oranlı tek parça dana döş her sabah taze çekilir.</p>
+                            </div>
+                        </div>
+                        <div class="craft-step">
+                            <span class="step-num tabular">02</span>
+                            <div>
+                                <h3>260°C Maillard Mühürleme</h3>
+                                <p>Yüksek ısıda incecik preslenen köftenin kenarları dantel gibi çıtır, içi sulu kalır.</p>
+                            </div>
+                        </div>
+                        <div class="craft-step">
+                            <span class="step-num tabular">03</span>
+                            <div>
+                                <h3>Fırından Günlük Brioche & Ev Sosları</h3>
+                                <p>Tereyağıyla kızartılmış pamuksu brioche ekmeği ve kendi mutfağımızda tütsülenen soslar.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats" id="statsSection">
+                        <div class="stat-card">
+                            <strong class="tabular" data-count="100" data-prefix="%">%100</strong>
+                            <span>Taze Dana Eti</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong class="tabular" data-count="15" data-suffix=" Dk">15 Dk</strong>
+                            <span>Sıcak Servis</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong class="tabular" data-count="20" data-suffix="+">20+</strong>
+                            <span>Özel Reçete</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-visual reveal-on-scroll reveal-right">
+                    <div class="image-frame">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=80" alt="Köz & Duman döküm ızgarada hazırlanan taze smash burger" loading="lazy">
+                        <div class="floating-badge">
+                            <div class="badge-stars" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </div>
+                            <strong class="tabular">4.9 / 5.0</strong>
+                            <span>Doğrulanmış Misafir Puanı</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ATMOSFER & GALERİ (BENTO GRID + LIGHTBOX) -->
+        <section id="galeri" class="gallery-section">
+            <div class="container">
+                <div class="section-head-split reveal-on-scroll">
+                    <div>
+                        <span class="sub-label">ATMOSFER & KARE</span>
+                        <h2>Mutfaktan <span class="serif-accent">Masaya</span></h2>
+                    </div>
+                    <p>Açık ateş mutfağımızın enerjisi, sıcak endüstriyel tasarım ve çıtır lezzet anları. Büyütmek için fotoğraflara dokunun.</p>
+                </div>
+
+                <div class="gallery-bento reveal-on-scroll" id="galleryGrid">
+                    <button type="button" class="gallery-item gallery-tall" data-gallery-index="0" aria-label="Fotoğrafı büyüt: Açık ateş döküm ızgara">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80" alt="Köz & Duman sıcak akşam restoran atmosferi" loading="lazy">
+                        <span class="gallery-caption">Sıcak Akşam Atmosferi</span>
+                    </button>
+                    <button type="button" class="gallery-item" data-gallery-index="1" aria-label="Fotoğrafı büyüt: Çift kat smash burger">
+                        <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=80" alt="Yeni mühürlenmiş çıtır kenarlı smash burger" loading="lazy">
+                        <span class="gallery-caption">Dökümde Mühürlenen Smash</span>
+                    </button>
+                    <button type="button" class="gallery-item" data-gallery-index="2" aria-label="Fotoğrafı büyüt: Sıcak cheddar patates">
+                        <img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=900&q=80" alt="Cheddar soslu ve çıtır patates sunumu" loading="lazy">
+                        <span class="gallery-caption">Cheddar & Baharatlı Patates</span>
+                    </button>
+                    <button type="button" class="gallery-item gallery-wide" data-gallery-index="3" aria-label="Fotoğrafı büyüt: Paylaşım sofrası">
+                        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80" alt="Loş ışıklı şık yemek alanı ve bar" loading="lazy">
+                        <span class="gallery-caption">Şef Barı & Dost Sofraları</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. MİSAFİR YORUMLARI (SLIDER CAROUSEL) -->
+        <section id="yorumlar" class="reviews-section">
+            <div class="container">
+                <div class="section-head-split reveal-on-scroll">
+                    <div>
+                        <span class="sub-label">MİSAFİR DENEYİMLERİ</span>
+                        <h2>Bizi Tercih Edenler <span class="text-gradient">Ne Diyor?</span></h2>
+                    </div>
+                    <div class="head-right-controls">
+                        <p>Doğrulanmış misafir deneyimleri. Kartları sürükleyebilir veya oklarla gezinebilirsiniz.</p>
+                        <div class="carousel-nav-group">
+                            <button type="button" class="carousel-btn" id="revPrev" aria-label="Önceki yorumlar">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button type="button" class="carousel-btn" id="revNext" aria-label="Sonraki yorumlar">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-viewport reveal-on-scroll" id="reviewsViewport" aria-roledescription="carousel" aria-label="Misafir yorumları kaydırıcısı">
+                    <div class="carousel-track reviews-track" id="reviewsTrack">
+                        <!-- JS ile doldurulur -->
+                    </div>
+                </div>
+
+                <div class="carousel-dots" id="revDots" role="tablist" aria-label="Yorum sayfa seçici"></div>
+            </div>
+        </section>
+
+        <!-- 8. MASA REZERVASYONU & KONUM -->
+        <section id="rezervasyon" class="reservation-section">
+            <div class="container">
+                <div class="reservation-grid">
+                    <!-- Sol: Rezervasyon Formu -->
+                    <div class="reservation-card reveal-on-scroll reveal-left">
+                        <span class="sub-label">MASANIZI AYIRTIN</span>
+                        <h2>Online <span class="serif-accent">Rezervasyon</span></h2>
+                        <p class="res-lead">Özellikle cuma ve hafta sonu akşamları yerinizi önceden garantiye alın.</p>
+
+                        <form id="reservationForm" class="res-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="resName">Ad Soyad</label>
+                                    <input type="text" id="resName" name="name" placeholder="Örn. Ahmet Yılmaz" autocomplete="name" required>
+                                    <span class="field-error" id="errName"></span>
+                                </div>
+                                <div class="form-field">
+                                    <label for="resPhone">Telefon</label>
+                                    <input type="tel" id="resPhone" name="phone" placeholder="05XX XXX XX XX" autocomplete="tel" required>
+                                    <span class="field-error" id="errPhone"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row form-row-3">
+                                <div class="form-field">
+                                    <label for="resDate">Tarih</label>
+                                    <input type="date" id="resDate" name="date" required>
+                                    <span class="field-error" id="errDate"></span>
+                                </div>
+                                <div class="form-field">
+                                    <label for="resTime">Saat</label>
+                                    <select id="resTime" name="time" required>
+                                        <option value="12:30">12:30</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="18:00">18:00</option>
+                                        <option value="19:30" selected>19:30</option>
+                                        <option value="20:30">20:30</option>
+                                        <option value="21:30">21:30</option>
+                                        <option value="22:30">22:30</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="resGuests">Kişi Sayısı</label>
+                                    <select id="resGuests" name="guests" required>
+                                        <option value="1 Kişi">1 Kişi</option>
+                                        <option value="2 Kişi" selected>2 Kişi</option>
+                                        <option value="3 Kişi">3 Kişi</option>
+                                        <option value="4 Kişi">4 Kişi</option>
+                                        <option value="5-6 Kişi">5–6 Kişi</option>
+                                        <option value="7+ Kişi">7+ Kişi (Grup)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <span class="field-label-text">Oturma Alanı Tercihi</span>
+                                <div class="seating-options" role="radiogroup" aria-label="Oturma alanı tercihi">
+                                    <label class="seating-pill">
+                                        <input type="radio" name="seating" value="İç Mekan" checked>
+                                        <span>İç Mekan</span>
+                                    </label>
+                                    <label class="seating-pill">
+                                        <input type="radio" name="seating" value="Teras">
+                                        <span>Teras / Açık Alan</span>
+                                    </label>
+                                    <label class="seating-pill">
+                                        <input type="radio" name="seating" value="Şef Barı">
+                                        <span>Şef Barı</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="resNote">Özel Not (İsteğe Bağlı)</label>
+                                <input type="text" id="resNote" name="note" placeholder="Doğum günü, alerji bilgisi, bebek sandalyesi vb.">
+                            </div>
+
+                            <button type="submit" class="btn-primary res-submit">
+                                <span>Rezervasyon Talebi Oluştur</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </button>
+                        </form>
+
+                        <!-- Onay Kartı -->
+                        <div id="reservationSuccess" class="res-success hidden" aria-live="polite">
+                            <div class="res-success-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <h3>Rezervasyon Talebiniz Hazır</h3>
+                            <p id="resSummaryText"></p>
+                            <div class="res-code-box">
+                                <span>Referans Kodu</span>
+                                <strong id="resCode" class="tabular">KD-2026</strong>
+                            </div>
+                            <div class="res-success-actions">
+                                <a href="#" id="resWaConfirm" target="_blank" rel="noopener" class="btn-primary">WhatsApp ile Anında Onayla</a>
+                                <button type="button" id="resNewBtn" class="btn-outline">Yeni Rezervasyon</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ: Konum, Çalışma Saatleri ve İletişim -->
+                    <div id="iletisim" class="location-card reveal-on-scroll reveal-right">
+                        <span class="sub-label">KONUM & İLETİŞİM</span>
+                        <h2>Bizi <span class="text-gradient">Ziyaret Edin</span></h2>
+
+                        <div class="location-info-list">
+                            <div class="info-row">
+                                <div class="info-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                </div>
+                                <div class="info-body">
+                                    <span class="info-label">Adres</span>
+                                    <strong id="restaurantAddress">Örnek Mahallesi, Lezzet Caddesi No: 42, Kadıköy / İstanbul</strong>
+                                    <div class="info-mini-actions">
+                                        <button type="button" class="text-action-btn" id="copyAddressBtn">Adresi Kopyala</button>
+                                        <a href="https://maps.google.com/?q=Kadikoy+Istanbul" target="_blank" rel="noopener" class="text-action-btn">Yol Tarifi Al</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-row">
+                                <div class="info-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                </div>
+                                <div class="info-body">
+                                    <span class="info-label">Telefon & Paket Servis</span>
+                                    <a href="tel:+905551234567" class="info-phone tabular">0555 123 45 67</a>
+                                    <span class="info-hint">Gel-al ve yakın çevre sıcak paket servis</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hours-box">
+                            <div class="hours-head">
+                                <h3>Çalışma Saatleri</h3>
+                                <span class="live-status-tag" id="hoursStatusTag">Şu An Açık</span>
+                            </div>
+                            <ul class="hours-list">
+                                <li data-day-group="weekday">
+                                    <span>Pazartesi – Cuma</span>
+                                    <strong class="tabular">11:00 – 00:00</strong>
+                                </li>
+                                <li data-day-group="weekend">
+                                    <span>Cumartesi – Pazar</span>
+                                    <strong class="tabular">11:00 – 02:00</strong>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="map-card">
+                            <div class="map-visual" aria-hidden="true">
+                                <div class="map-grid-lines"></div>
+                                <div class="map-pin-pulse">
+                                    <span class="pin-core"></span>
+                                </div>
+                            </div>
+                            <div class="map-overlay-content">
+                                <div>
+                                    <span class="map-badge">Ücretsiz Vale & Teras</span>
+                                    <strong>Köz & Duman Merkez Şube</strong>
+                                </div>
+                                <a href="https://maps.google.com/?q=Kadikoy+Istanbul" target="_blank" rel="noopener" class="btn-glass btn-sm">Haritada Aç</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#hero" class="logo">
+                    <span class="logo-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.7 2.2c.6 4.2-3.4 6.2-3.4 10.3 0 2.7 2 4.8 4.7 4.8 3.2 0 5.5-2.7 5.5-6.3 0-4-2.6-6.9-6.8-8.8z"/>
+                        </svg>
+                    </span>
+                    <span class="logo-text">KÖZ <em>&</em> DUMAN</span>
+                </a>
+                <p class="footer-desc">Yüksek ısıda mühürlenmiş günlük dana smash burgerler, ev yapımı soslar ve sıcak sokak lezzetleri kültürü.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://wa.me/905551234567" target="_blank" rel="noopener" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    </a>
+                    <a href="tel:+905551234567" aria-label="Telefon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Hızlı Erişim</h3>
+                <ul class="footer-links">
+                    <li><a href="#imza">Şefin İmzaları</a></li>
+                    <li><a href="#menu">Dijital Menü</a></li>
+                    <li><a href="#kombolar">Kombo Fırsatlar</a></li>
+                    <li><a href="#hakkimizda">Mutfak Felsefesi</a></li>
+                    <li><a href="#rezervasyon">Masa Rezervasyonu</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Saatler</h3>
+                <p>Pazartesi – Cuma: 11:00 – 00:00</p>
+                <p>Cumartesi – Pazar: 11:00 – 02:00</p>
+                <p class="footer-note">Mutfak son siparişi kapanıştan 20 dk öncedir.</p>
+            </div>
+
+            <div>
+                <h3>İletişim</h3>
+                <p>Örnek Mahallesi, Lezzet Caddesi No: 42</p>
+                <p>Kadıköy / İstanbul</p>
+                <p>Tel: <a href="tel:+905551234567" class="tabular">0555 123 45 67</a></p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© 2026 Köz & Duman. Tüm hakları saklıdır.</p>
+            <p>Alerjen bilgileri için ürün detaylarını inceleyebilirsiniz.</p>
+        </div>
+    </footer>
+
+    <!-- GELİŞMİŞ ÜRÜN İNCELEME & ÖZELLEŞTİRME MODALI -->
+    <div class="modal-backdrop" id="productModal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Pencereyi kapat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="modal-image-wrap">
+                <img id="modalImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="">
+                <span class="modal-category" id="modalCategory"></span>
+                <div class="modal-badges" id="modalBadges"></div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-header-row">
+                    <h3 id="modalTitle"></h3>
+                    <span class="modal-price tabular" id="modalPrice"></span>
+                </div>
+                <p class="modal-desc" id="modalDesc"></p>
+
+                <div class="modal-meta">
+                    <div class="meta-box">
+                        <span class="meta-label">Hazırlanma</span>
+                        <strong id="modalTime">12 Dk</strong>
+                    </div>
+                    <div class="meta-box">
+                        <span class="meta-label">Enerji</span>
+                        <strong id="modalCal" class="tabular">620 kcal</strong>
+                    </div>
+                    <div class="meta-box">
+                        <span class="meta-label">Alerjenler</span>
+                        <strong id="modalAllergens">Gluten, Süt</strong>
+                    </div>
+                </div>
+
+                <!-- Ekstra Malzeme / Sos Özelleştirme -->
+                <div class="modal-extras" id="modalExtrasWrap">
+                    <span class="extras-heading">Lezzeti Özelleştir (İsteğe Bağlı)</span>
+                    <div class="extras-list" id="modalExtrasList"></div>
+                </div>
+
+                <!-- Adet ve Sepete Ekle Çubuğu -->
+                <div class="modal-footer-bar">
+                    <div class="qty-stepper" aria-label="Adet seçimi">
+                        <button type="button" id="modalQtyDec" aria-label="Adeti azalt">−</button>
+                        <span id="modalQtyVal" class="tabular">1</span>
+                        <button type="button" id="modalQtyInc" aria-label="Adeti artır">+</button>
+                    </div>
+                    <button type="button" class="btn-primary modal-add-btn" id="modalAddBtn">
+                        Sepete Ekle • <span id="modalTotalBtn" class="tabular">0 ₺</span>
+                    </button>
+                </div>
+
+                <a href="https://wa.me/905551234567" target="_blank" rel="noopener" class="modal-wa-link" id="modalWaBtn">
+                    Bu ürün hakkında WhatsApp'tan soru sor
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SİPARİŞ SEPETİ (SLIDE-OVER DRAWER) -->
+    <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+    <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+        <div class="cart-drawer-head">
+            <div>
+                <h3 id="cartDrawerTitle">Sipariş Listeniz</h3>
+                <span class="cart-subtitle" id="cartSubtitle">0 ürün seçildi</span>
+            </div>
+            <button type="button" class="icon-close-btn" id="cartClose" aria-label="Sepeti kapat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <div class="cart-items-wrap" id="cartItemsWrap">
+            <!-- JS ile doldurulur -->
+        </div>
+
+        <div class="cart-drawer-foot" id="cartFooter">
+            <div class="cart-note-field">
+                <label for="cartOrderNote">Mutfak Notu (İsteğe Bağlı)</label>
+                <input type="text" id="cartOrderNote" placeholder="Turşu olmasın, soslar ayrı olsun vb.">
+            </div>
+            <div class="cart-summary-rows">
+                <div class="summary-row">
+                    <span>Tahmini Hazırlanma</span>
+                    <strong id="cartEstTime">15 Dk</strong>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Toplam Tutar</span>
+                    <strong id="cartTotalPrice" class="tabular">0 ₺</strong>
+                </div>
+            </div>
+            <button type="button" class="btn-primary cart-checkout-btn" id="cartCheckoutWa">
+                <span>WhatsApp ile Sipariş Gönder</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <button type="button" class="cart-clear-btn" id="cartClearBtn">Listeyi Temizle</button>
+        </div>
+    </aside>
+
+    <!-- GALERİ LIGHTBOX -->
+    <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Fotoğraf önizleme" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Önizlemeyi kapat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Önceki fotoğraf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <figure class="lightbox-figure">
+            <img id="lightboxImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="">
+            <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Sonraki fotoğraf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+
+    <!-- TOAST BİLDİRİM ALANI -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- MOBİL SABİT SEPET ÖZET ÇUBUĞU (Sepet doluyken görünür) -->
+    <button type="button" class="mobile-cart-bar hidden" id="mobileCartBar" aria-label="Sipariş sepetini görüntüle">
+        <span class="mobile-cart-count tabular" id="mobileCartCount">0</span>
+        <span class="mobile-cart-text">Sipariş Listesini Gör</span>
+        <strong class="mobile-cart-total tabular" id="mobileCartTotal">0 ₺</strong>
+    </button>
+
+    <!-- YUKARI ÇIK BUTONU -->
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Yukarı çık">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- SABİT WHATSAPP BUTONU -->
+    <a href="https://wa.me/905551234567?text=Merhaba,%20K%C3%B6z%20%26%20Duman%20men%C3%BCs%C3%BC%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="floating-wa" aria-label="WhatsApp İletişim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>WhatsApp</span>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
